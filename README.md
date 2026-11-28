@@ -43,12 +43,12 @@ Cold run 2: Nothing in the exam changed, nothing in Kiro's prompt changed except
 **DGAMR (reciprocal gamma)** and **DLNGAM (log-gamma)** both build on DGAMMA. Under cold conditions (agent touches only its own port, sees no other ports or specs), neither healed.
 
 **Haiku runs** (frozen loop, tag `loop-frozen-2`):
-- DGAMR: 51% pass rate after 3 repair rounds, 1.27 credits total. The agent named the `x + i - 1` line every round but edited something else instead.
+- DGAMR: 51% pass rate after 3 repair rounds, 1.26 credits total (0.9355 + 0.3289 in the two ledgers). The agent named the `x + i - 1` line every round but edited something else instead.
 - DLNGAM: SyntaxError in the port (Fortran's spaces inside numbers were copied to Python as-is). Disqualified before any repair round could run. 0.55 credits.
 
 **Sonnet runs** (same frozen loop, once each, same inputs):
 - DGAMR: 38% pass rate after 4 repair rounds, 4.60 credits total. Sonnet found a real bug (AINT vs floor sign flip) but mistyped coefficients from the Fortran DATA tables account for the rest of the gap.
-- DLNGAM: 54.65% pass rate after 2 repair rounds, 3.13 credits total. Same coefficient mistyping and an identical SyntaxError in the DATA constants (spaces copied to Python).
+- DLNGAM: 54.65% pass rate after 2 repair rounds, 3.13 credits total. Three GAMCS coefficients were mistyped; the Python itself was valid.
 
 The write-up is in [runs/COLD_TEST_HAIKU_VS_SONNET.md](runs/COLD_TEST_HAIKU_VS_SONNET.md).
 
@@ -56,11 +56,11 @@ Both models found the right line and both left it alone. Neither attempted the f
 
 ## How I built it (and how I used Kiro)
 
-**Kiro CLI, headless.** Every port and repair is a headless run on `claude-haiku-4.5` by default (Sonnet 4.5 for the routines Haiku couldn't fix). Full credit ledger in [runs/credits.jsonl](runs/credits.jsonl): about 27.5 credits total.
+**Kiro CLI, headless.** Every port and repair is a headless run on `claude-haiku-4.5` by default (Sonnet 4.5 for the routines Haiku couldn't fix). Full credit ledger in [runs/credits.jsonl](runs/credits.jsonl): about 35.6 credits total: 31.77 in that file plus 3.85 from the DCOT and DPSI loop ledgers in runs/ledger/.
 
 **Custom agent.** The `resurrector` agent (.kiro/agents/resurrector.json) has no shell, only read and write tools, and permission rules that lock it into its own port files and `.kiro/specs/`.
 
-**Guards and hooks.** On day 0 I tested whether the agent could cheat. A permission rule blocked the file write, but the same edit through PowerShell went straight through. So I added a fail-closed PreToolUse guard (.tools/guard/allowlist_guard.py) that blocks any write outside the allowlist with exit code 2. Next cheat probe: all 4 forbidden attempts blocked, no shell to try. The exam stayed clean.
+**Guards and hooks.** On day 0 I tested whether the agent could cheat. A permission rule blocked the file write, but the same edit through PowerShell went straight through. So I added a fail-closed PreToolUse guard (tools/guard/allowlist_guard.py) that blocks any write outside the allowlist with exit code 2. Next cheat probe: all 4 forbidden attempts blocked, no shell to try. The exam stayed clean.
 
 **Steering docs.** Five docs in .kiro/steering/ (all `inclusion: always`): Fortran translation rules, the exact ULP metric and pass rule, what GALVANI is, the toolchain, and project rules. Kiro and the judge read the same numbers.
 
@@ -77,7 +77,7 @@ Both models found the right line and both left it alone. Neither attempted the f
 ## Why this matters
 
 - An AI agent can find real bugs in old code. On DGAMMA and DPSI, Kiro fixed a flaw in the original. On DCOT, the loop found and healed it in one round. That's useful.
-- An AI agent can't be trusted without a trial. The cold DGAMR and DLNGAM runs show the agent reading the right line and not acting on it—not because the evidence was bad (it named the line) but because the setup made the agent give up. Only changing the model and not the evidence moved it past the impasse. That's a real lesson about where to spend effort: the agent's hypothesis space, not just better steering.
+- An AI agent can't be trusted without a trial. The cold DGAMR and DLNGAM runs show the agent reading the right line and not acting on it. The evidence was not the problem (it named the line). On DPSI, changing only the model (Haiku to Sonnet) was enough. On DGAMR and DLNGAM it was not: Sonnet also failed. The lesson is about where to spend effort: no cold run reached the stage where the prompt says "now beat the original", so the agent kept treating the flaw as something to copy.
 - Certitude is expensive. Sonnet spent 4× as many credits as Haiku and finished worse on the scoreboard. Its reasoning was better (it found a real bug Haiku never found), but it made more errors copying numbers. For porting legacy numeric code, constants need mechanical verification, not a smarter model.
 - Every claim on this site links to its source. The goal is to be honest: some routines healed, some stayed dead, and the ones that stayed dead tell you something about the limits of the setup. Judges reward working demos and good use of Kiro's features.
 
@@ -103,7 +103,7 @@ No login needed. Open https://mathuryashash.github.io/kiroween-2026/
 
 **Local testing:**
 ```bash
-pytest -q                    # 91 tests, all pass
+pytest -q                    # 122 tests, all pass
 python -m harness.trial dgamma --impl original --n 2000 --seed 1
 python -m harness.trial dgamma --impl port --n 2000 --seed 1
 python -m harness.loop dpsi --dry-run   # print the prompt without calling Kiro
@@ -111,8 +111,8 @@ python -m harness.loop dpsi --dry-run   # print the prompt without calling Kiro
 
 ## Open questions
 
-- How should DLNGAM and DGAMR reach the healed DGAMMA port when both are cold? Import is blocked; call-site duplication breaks the DRY principle and leaves the original flaw in two places.
-- Should the loop prompt change when moving from Haiku to Sonnet, to signal that a bigger model is in play? The runs show the prompt can matter, but only after the evidence is good.
+- DLNGAM and DGAMR ports carry their own literal copy of DGAMMA (decided by hand, task 7 of the spec). Should a cold run be allowed to see a healed DGAMMA, or is healing it again from scratch the right test?
+- Would the prompt change that says "now beat the original" earlier, before the port matches every sub-domain, unstick the agent? The prompt and exam stayed frozen, so this is untested.
 - Could a different kind of test—not "match the original," but "beat the 50-digit referee"—have unstuck the agent earlier?
 
 ## License
