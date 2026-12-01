@@ -14,12 +14,12 @@ DGAMR (reciprocal gamma) and DLNGAM (log-gamma) both lean on DGAMMA. DGAMMA's re
 
 | Run | Model | Credits | Rounds | Final dev trial | Compiled original, same inputs |
 |---|---|---|---|---|---|
-| DGAMR 040229Z + 040846Z | Haiku 4.5 | 1.27 | 3 repair | STILL DEAD 51.0% (small 9.3, mid 100, negative 42.5) | 9.3 / 100 / 42.7 |
+| DGAMR 040229Z + 040846Z | Haiku 4.5 | 1.26 | 3 repair | STILL DEAD 51.0% (small 9.3, mid 100, negative 42.5) | 9.3 / 100 / 42.7 |
 | DLNGAM 040948Z | Haiku 4.5 | 0.55 | 0 | DISQUALIFIED (port does not parse) | – |
 | DGAMR 045708Z | Sonnet 4.5 | 4.60 | 4 repair | STILL DEAD 38.05% best (small 7.1, mid 73.3, negative 33.0) | 9.3 / 100 / 42.7 |
 | DLNGAM 050219Z | Sonnet 4.5 | 3.13 | 2 repair | STILL DEAD 54.65% (near_1 6.0, near_2 41.0) | near_1 100, near_2 100, all others equal |
 
-Total: Haiku 1.82 credits, Sonnet 7.73. Cold mode held in all four: the guard blocked nothing, and no session opened another port or a spec.
+Total: Haiku 1.81 credits (1.2644 + 0.55), Sonnet 7.73 (4.6046 + 3.1256). Cold mode held in all four: the guard blocked nothing, and no session opened another port or a spec.
 
 Neither model healed either routine. They failed in different ways, though, and the differences are the useful part.
 
@@ -58,7 +58,7 @@ I haven't changed either behaviour. Both are part of the frozen exam, and changi
 
 ### 5. Cost
 
-Sonnet is billed at 1.30× and Haiku at 0.40× (`kiro-cli chat --list-models`). Sonnet also read more and wrote longer replies. A Sonnet blind port cost 1.55–1.83 credits; Haiku's cost 0.55–0.62. Sonnet repair rounds cost 0.46–1.02, Haiku's 0.16–0.31. Overall Sonnet spent about 4× as much on these two routines and finished worse on the scoreboard. Its reasoning was better, but its copy of the coefficients was worse.
+Sonnet is billed at 1.30× and Haiku at 0.40× (`kiro-cli chat --list-models`). Sonnet also read more and wrote longer replies. A Sonnet blind port cost 1.55–1.83 credits; Haiku's cost 0.55–0.62. Sonnet repair rounds cost 0.46–1.02, Haiku's 0.16–0.31. Overall Sonnet spent about 4× as much on these two routines. It scored lower on DGAMR (38.05% against 51.00%); on DLNGAM Haiku's port did not parse and Sonnet's scored 54.65%. Its reasoning was better, but its copy of the coefficients was worse.
 
 ## What this shows about Kiro
 

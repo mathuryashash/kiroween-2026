@@ -31,12 +31,12 @@ The trial runs a routine on thousands of seeded random inputs, split into ranges
 The original fails 100% of tiny inputs. The loop `DGAMMA = DGAMMA/(X+I-1)` computes `(x + 1) - 1`, which throws away most of x's digits just before dividing by it. At x = 1e-12 the original is off by about 728 billion ULPs. Kiro's fix: `x + (i - 1)` (the integer part first). On 10,000 held-out inputs: tiny range 0% → 100%, max 1 ULP. ✓ [runs/dgamma/port_20261117T191545Z.json](runs/dgamma/port_20261117T191545Z.json)
 
 **DCOT (cotangent)** — Healed.
-Near multiples of pi, the original fails 28% of the time (72% pass rate). Kiro's one-command loop fixed it in one round, 0.25 credits. Near-pi range: 72% → 100%. ✓ [runs/dcot/port_20261117T193736Z.json](runs/dcot/port_20261117T193736Z.json)
+Near multiples of pi, the original fails 28% of the time (72% pass rate). The last loop run fixed it in one round, 0.25 credits. Near-pi range: 72% → 100%. The loop was tuned on DCOT (three earlier loop runs, 2.10 credits, ended STILL DEAD), so this is not a cold test. ✓ [runs/dcot/port_20261117T193736Z.json](runs/dcot/port_20261117T193736Z.json)
 
 **DPSI (digamma)** — Healed (on the second try).
 The original fails 87% for small x (13% pass rate). Cold run 1 (Haiku, frozen loop): Kiro tried two rounds, the first made two ranges worse and the loop undid it, and the second changed nothing useful. The autopsy had pointed at line 265, `x + i - 1`, the same flaw as DGAMMA, and Kiro didn't act on it. STILL DEAD. ✗ [runs/ledger/dpsi_20261117T193921Z.json](runs/ledger/dpsi_20261117T193921Z.json)
 
-Cold run 2: Nothing in the exam changed, nothing in Kiro's prompt changed except the commit hash. Only the model changed, from Haiku to Sonnet (the plan from day one). Sonnet read only its own file, made the same one-line fix, and held-out trial agreed. Small range 13.1% → 100%, negative range 51.6% → 100%, one round, 0.56 credits. ✓ [runs/ledger/dpsi_20261122T035153Z.json](runs/ledger/dpsi_20261122T035153Z.json) + ablation [runs/dpsi/ablate_20261122T035821Z.json](runs/dpsi/ablate_20261122T035821Z.json)
+Cold run 2: Nothing in the exam changed, nothing in Kiro's prompt changed except the commit hash. Only the model changed, from Haiku to Sonnet (the plan from day one). Sonnet read only its own file and made two edits: the same `x + (i - 1)` fix for the small range, and `pi / math.tan(pi * x)` in place of the Chebyshev cotangent for the negative range. The held-out trial agreed. Small range 13.1% → 100%, negative range 51.6% → 100%, one round, 0.56 credits. ✓ [runs/ledger/dpsi_20261122T035153Z.json](runs/ledger/dpsi_20261122T035153Z.json) + ablation [runs/dpsi/ablate_20261122T035821Z.json](runs/dpsi/ablate_20261122T035821Z.json)
 
 ## The ones that stayed dead
 
@@ -78,12 +78,12 @@ Both models found the right line and both left it alone. Neither attempted the f
 
 - An AI agent can find real bugs in old code. On DGAMMA and DPSI, Kiro fixed a flaw in the original. On DCOT, the loop found and healed it in one round. That's useful.
 - An AI agent can't be trusted without a trial. The cold DGAMR and DLNGAM runs show the agent reading the right line and not acting on it. The evidence was not the problem (it named the line). On DPSI, changing only the model (Haiku to Sonnet) was enough. On DGAMR and DLNGAM it was not: Sonnet also failed. The lesson is about where to spend effort: no cold run reached the stage where the prompt says "now beat the original", so the agent kept treating the flaw as something to copy.
-- Certitude is expensive. Sonnet spent 4× as many credits as Haiku and finished worse on the scoreboard. Its reasoning was better (it found a real bug Haiku never found), but it made more errors copying numbers. For porting legacy numeric code, constants need mechanical verification, not a smarter model.
-- Every claim on this site links to its source. The goal is to be honest: some routines healed, some stayed dead, and the ones that stayed dead tell you something about the limits of the setup. Judges reward working demos and good use of Kiro's features.
+- Certitude is expensive. Sonnet spent 4× as many credits as Haiku (7.73 against 1.81). On DGAMR it scored lower (38.05% against 51.00%); on DLNGAM Haiku's port did not parse and Sonnet's scored 54.65%. Its reasoning was better (it found a real bug Haiku never found), but it made more errors copying numbers. For porting legacy numeric code, constants need mechanical verification, not a smarter model.
+- Every claim on this site links to its source. The goal is to be honest: some routines healed, some stayed dead, and the ones that stayed dead tell you something about the limits of the setup.
 
 ## Built with
 
-- Kiro CLI 3.2.1 (headless agent)
+- Kiro CLI (headless agent; 3.2.1 when installed on 12 Nov, it updates itself)
 - Python 3.13 (port code, test harness)
 - mpmath (50-digit referee)
 - gfortran (GCC 16, original Fortran compilation)
@@ -91,6 +91,12 @@ Both models found the right line and both left it alone. Neither attempted the f
 - Pyodide (in-browser Python)
 - GitHub Actions (site build)
 - GitHub Pages (live site)
+
+## Setup
+
+Python 3.13, gfortran (GCC 16 used here) and `pip install -r requirements.txt` (mpmath, numpy, scipy, pytest). The harness finds gfortran on PATH, or set `GALVANI_FC` to the full path of the compiler. The repair loop also needs a Kiro CLI login; everything else runs without one.
+
+The guard hooks in `.kiro/` call `py -3`, the Windows Python launcher. On Linux or macOS change that to `python3` before running the agent: Kiro blocks a tool call only when the hook exits with code 2, so a hook command that fails to start lets the call through.
 
 ## Testing
 
@@ -106,7 +112,7 @@ No login needed. Open https://mathuryashash.github.io/kiroween-2026/
 pytest -q                    # 122 tests, all pass
 python -m harness.trial dgamma --impl original --n 2000 --seed 1
 python -m harness.trial dgamma --impl port --n 2000 --seed 1
-python -m harness.loop dpsi --dry-run   # print the prompt without calling Kiro
+python -m harness.loop dgamr --dry-run  # print the round-1 prompt without calling Kiro
 ```
 
 ## Open questions
@@ -114,6 +120,15 @@ python -m harness.loop dpsi --dry-run   # print the prompt without calling Kiro
 - DLNGAM and DGAMR ports carry their own literal copy of DGAMMA (decided by hand, task 7 of the spec). Should a cold run be allowed to see a healed DGAMMA, or is healing it again from scratch the right test?
 - Would the prompt change that says "now beat the original" earlier, before the port matches every sub-domain, unstick the agent? The prompt and exam stayed frozen, so this is untested.
 - Could a different kind of test—not "match the original," but "beat the 50-digit referee"—have unstuck the agent earlier?
+
+## Third-party code and data
+
+The SLATEC FNLIB Fortran sources in `fortran/slatec/` were downloaded from netlib on 15-17 Nov 2026 (URLs and SHA-256 hashes in `fortran/slatec/SOURCES.md`). They are public domain and were not written for this entry. The ports in `routines/` are new work. mpmath (50-digit referee), numpy, scipy, hypothesis and pytest are installed from PyPI, not copied in. The site loads Pyodide from the jsDelivr CDN at run time.
+
+## Known limits
+
+- The guard reads file paths only from the `path` and `operations[].path` fields that Kiro's file tools used when I checked them (Kiro 1.4.154). A tool that put its path in a differently named field would not be checked.
+- The anti-cheat claim rests on the day-0 probes and the guard's unit tests, not on a long adversarial campaign.
 
 ## License
 

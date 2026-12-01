@@ -1,6 +1,6 @@
 # SLATEC FNLIB sources
 
-Fetched from netlib on 2026-11-15 during the GALVANI spike (see research/13_spike_findings.md).
+Fetched from netlib on 2026-11-15 (spike) and 2026-11-17 (census), as dated per file below.
 All files are public domain (US government work, LANL/Sandia).
 
 | file | url | sha256 | fetched |
