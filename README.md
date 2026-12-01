@@ -6,12 +6,12 @@ Entry for [Kiroween 2026](https://kiroween.devpost.com/) by Yashash Mathur.
 
 GALVANI has Kiro port 1980s SLATEC FNLIB Fortran special functions to Python, then makes every port stand trial against the compiled original and a 50-digit mpmath referee. The trial found that 6 of the 36 original routines are wrong in some input range.
 
-**Result:** Kiro healed three of them (DGAMMA, DCOT, DPSI) on 10,000 held-out inputs. Two (DGAMR, DLNGAM) stayed dead with both Haiku and Sonnet. The sixth, DERF, is a known bug I did not attempt. About 35.6 Kiro credits in total, all in `runs/`.
+**Result:** Kiro healed three of them (DGAMMA, DCOT, DPSI) on 10,000 held-out inputs. Two (DGAMR, DLNGAM) stayed dead with both Haiku and Sonnet. The sixth, DERF, is a known bug I did not attempt. About 40 Kiro credits in total, all in `runs/`.
 
 **For:** people porting old numerical Fortran to Python or C, who need to know whether the port is right and whether the original was.
 
 - Live site, no login: https://mathuryashash.github.io/kiroween-2026/ (try DGAMMA 1e-12 under "Re-run it yourself")
-- Kiro files: `.kiro/agents/resurrector.json`, `.kiro/hooks/`, `.kiro/steering/` (5 files), `.kiro/specs/cold-heal-remaining-flaws/`
+- Kiro files: `.kiro/agents/resurrector.json` and `reporter.json`, `.kiro/hooks/`, `.kiro/steering/` (5 files), `.kiro/specs/cold-heal-remaining-flaws/`
 - Kiro use: Kiro CLI only, headless, with two custom agents and one read-only MCP server. No IDE, Web, Crew or powers in this repo. Other AI coding agents (Hermes Agent with Claude models) wrote much of the harness, site and tests; Kiro did every port and repair.
 
 **Try it in 2 minutes** (Python 3.13, gfortran on PATH, `pip install -r requirements.txt`):
@@ -76,7 +76,7 @@ Both models found the right line and both left it alone. Neither attempted the f
 
 ## How I built it (and how I used Kiro)
 
-**Kiro CLI, headless.** Every port and repair is a headless run on `claude-haiku-4.5` by default (Sonnet 4.5 for the routines Haiku couldn't fix). Full credit ledger in [runs/credits.jsonl](runs/credits.jsonl): about 35.6 credits total: 31.77 in that file plus 3.85 from the DCOT and DPSI loop ledgers in runs/ledger/.
+**Kiro CLI, headless.** Every port and repair is a headless run on `claude-haiku-4.5` by default (Sonnet 4.5 for the routines Haiku couldn't fix). Full credit ledger in [runs/credits.jsonl](runs/credits.jsonl): about 40.3 credits total: 36.50 in that file (4.72 of it the reporter agent's runs on 2 Dec) plus 3.85 from the DCOT and DPSI loop ledgers in runs/ledger/.
 
 **Custom agents.** The `resurrector` agent (.kiro/agents/resurrector.json) has no shell, only read and write tools, and permission rules that lock it into its own port files and `.kiro/specs/`. A second agent, `reporter` (.kiro/agents/reporter.json), writes drafts of upstream bug notes for the healed routines into `.kiro/specs/cold-heal-remaining-flaws/upstream/`. It reads the committed evidence through a small read-only MCP server (`mcp/galvani_mcp.py`: no write tool, no shell), and its own fail-closed hook (`mcp/reporter_guard.py`) lets it read only runs/, routines/ and fortran/ and write only those notes. The drafts have the right numbers and line numbers (checked by `mcp/check_upstream.py`) but some wrong explanations, listed in runs/ledger/upstream_review_20261202.md, so none has been filed. Eleven reporter runs on Haiku cost 4.72 credits.
 
@@ -129,7 +129,7 @@ No login needed. Open https://mathuryashash.github.io/kiroween-2026/
 
 **Local testing:**
 ```bash
-pytest -q                    # 122 tests, all pass
+pytest -q                    # 215 passed, 1 xfailed (the guard's known limit), about 5 minutes
 python -m harness.trial dgamma --impl original --n 2000 --seed 1
 python -m harness.trial dgamma --impl port --n 2000 --seed 1
 python -m harness.loop dgamr --dry-run  # print the round-1 prompt without calling Kiro
