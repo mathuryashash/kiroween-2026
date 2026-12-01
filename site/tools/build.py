@@ -4,7 +4,7 @@ site/tools/build.py - build the static GALVANI site into site/public/ (git-ignor
 
 Every number on the site comes from run files that are committed in git; the build refuses
 VOID runs, runs taken on a dirty exam, and run files with uncommitted changes. The build writes
-site/public/data/ledger.json (with provenance per number), copies index.html and Kiro's port
+site/public/data/ledger.json (with provenance per number), copies index.html and site/assets/ (social image, favicons) and Kiro's port
 source for the in-browser re-run, and stamps the commit the site was built from.
 
   python site/tools/build.py            # build
@@ -335,6 +335,23 @@ def _clean(v):
     return v
 
 
+def credits_log() -> dict:
+    """Total of the credit log: every Kiro run the harness started writes one line here."""
+    rel = "runs/credits.jsonl"
+    committed_json_plain(rel)
+    lines = [json.loads(ln) for ln in (REPO / rel).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    commit = git("log", "-1", "--format=%H", "--", rel)
+    return {"file": rel, "url": f"{GH}/blob/{commit}/{rel}", "entries": len(lines),
+            "total": round(sum(x.get("credits") or 0 for x in lines), 2)}
+
+
+def copy_assets(out: Path) -> None:
+    """site/assets/* (social preview image, favicons) is copied as is to the site root."""
+    for f in sorted((SITE / "assets").glob("*")):
+        if f.is_file():
+            shutil.copy2(f, out / f.name)
+
+
 def build(out: Path) -> dict:
     if out.exists():
         shutil.rmtree(out)
@@ -344,9 +361,11 @@ def build(out: Path) -> dict:
               "routines": [entry_data(e) for e in ENTRIES]}
     ledger["census"] = census_summary()
     ledger["cold_tests"] = cold_tests()
+    ledger["credits"] = credits_log()
     text = json.dumps(_clean(ledger), separators=(",", ":"), allow_nan=False, default=str)
     (out / "data" / "ledger.json").write_text(text, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    copy_assets(out)
     # The ledger is also inlined, so the page needs no fetch to show its numbers.
     page = (SITE / "index.html").read_text(encoding="utf-8")
     if "__LEDGER_JSON__" not in page:

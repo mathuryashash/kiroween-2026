@@ -4,8 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GALVANI: dead Fortran, put on trial</title>
-<link rel="icon" href="data:,">
-<meta name="description" content="Kiro ports dead SLATEC Fortran to Python. Every port is tried against the compiled original and a 50-digit referee. It can't cheat without getting caught.">
+<link rel="canonical" href="https://mathuryashash.github.io/kiroween-2026/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d0a14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GALVANI">
+<meta property="og:title" content="GALVANI: dead Fortran, put on trial">
+<meta property="og:description" content="Kiro ports 1980s SLATEC Fortran to Python, and every port stands trial against the compiled original and a 50-digit referee. 6 of 36 originals fail a range of inputs; Kiro healed 3.">
+<meta property="og:url" content="https://mathuryashash.github.io/kiroween-2026/">
+<meta property="og:image" content="https://mathuryashash.github.io/kiroween-2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GALVANI: 36 SLATEC originals on trial, 6 fail a range of inputs, Kiro healed 3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GALVANI: dead Fortran, put on trial">
+<meta name="twitter:description" content="Kiro ports 1980s SLATEC Fortran to Python, and every port stands trial against the compiled original and a 50-digit referee. 6 of 36 originals fail a range of inputs; Kiro healed 3.">
+<meta name="twitter:image" content="https://mathuryashash.github.io/kiroween-2026/og.png">
+<meta name="description" content="Kiro ports dead SLATEC Fortran to Python. Every port is tried against the compiled original and a 50-digit referee. A guard keeps the agent away from its own exam.">
 <style>
 :root{
   --bg:#0d0a14; --panel:#15111f; --panel2:#1c1729; --line:#2c2440;
@@ -31,6 +48,16 @@ header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line)}
 .tag{font-size:clamp(1.1rem,2.6vw,1.4rem);margin-top:14px;max-width:44ch}
 .tag b{color:var(--healed)}
 .hero p.lead{margin-top:12px}
+.why{margin-top:16px;max-width:68ch}
+.headline{margin-top:18px;background:linear-gradient(180deg,rgba(255,176,32,.10),rgba(255,176,32,.04));
+  border:1px solid rgba(255,176,32,.45);border-radius:12px;padding:14px 18px;max-width:68ch}
+.headline b.k{display:block;font:700 .75rem var(--mono);letter-spacing:.08em;color:var(--healed);margin-bottom:4px}
+.judge{margin-top:16px;background:var(--panel);border:1px solid #4a3c6b;border-radius:12px;padding:14px 18px;max-width:68ch}
+.judge b.k{display:block;font:700 .75rem var(--mono);letter-spacing:.08em;color:var(--link);margin-bottom:6px}
+.judge ol{margin-left:1.4em}
+.judge li{margin:3px 0}
+.judge li span{color:var(--muted);font-size:.88rem}
+.judge a{display:inline-block;padding:3px 0}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px}
 .stat .v{font:700 1.5rem/1.2 var(--mono)}
@@ -77,6 +104,18 @@ table.t{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
 .t th{color:var(--muted);font-weight:600;font-family:var(--sans)}
 .t th:first-child,.t td:first-child{text-align:left}
 .scroll{overflow-x:auto}
+.t td.wrap{white-space:normal;min-width:15em}
+@media (max-width:700px){
+  table.cards,.cards thead,.cards tbody,.cards tr,.cards td{display:block;width:100%}
+  .cards thead{position:absolute;left:-9999px}
+  .cards tr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0;background:var(--panel)}
+  .cards td{border:0;text-align:left!important;white-space:normal!important;padding:3px 0;min-width:0!important}
+  .cards td::before{content:attr(data-k) ": ";color:var(--muted);font-family:var(--sans)}
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.chips button{min-height:36px;padding:4px 10px;font:.82rem var(--mono);font-weight:400}
+.lab label.vis{font-size:.85rem;color:var(--muted)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:8px}
 .bad{color:var(--dead)} .good{color:var(--ok)}
 
 details{margin-top:14px}
@@ -120,15 +159,29 @@ footer p{margin:4px 0}
 <body>
 <main>
 <header class="hero">
-  <div class="brand">GALVANI</div>
-  <p class="tag">Kiro brings dead Fortran back to life, and every port stands trial. <b>It can't cheat without getting caught.</b></p>
-  <p class="lead">GALVANI has Kiro translate routines from SLATEC FNLIB, a 1980s library of special functions, into Python. Each port is then tested on thousands of inputs against the compiled Fortran original and against a 50-digit referee (mpmath). Where the original itself is wrong, an automated loop sends Kiro the evidence and asks it to do better.</p>
+  <h1 class="brand">GALVANI</h1>
+  <p class="tag">Kiro brings dead Fortran back to life, and every port stands trial. <b>A guard keeps the agent away from its own exam.</b></p>
+  <p class="why">GALVANI is for people who depend on old numerical code, and for anyone who lets an AI agent port it. A port that passes its own tests can still be wrong, and so can the original it copies. Here every port is tried against the compiled original and a 50-digit referee, and the agent is fenced off from the exam.</p>
+  <div class="headline" id="headline" aria-live="polite"></div>
+  <nav class="judge" aria-label="Judge path">
+    <b class="k">JUDGE PATH: 3 MINUTES</b>
+    <ol>
+      <li><a href="#census-sec">Census</a> <span>36 originals tested, 6 fail</span></li>
+      <li><a href="#case-dgamma">DGAMMA</a> <span>the flaw in the original, and the fix</span></li>
+      <li><a href="#case-dpsi">DPSI</a> <span>failed on a first cold run, healed on a second</span></li>
+      <li><a href="#cold">Cold test</a> <span>two routines Kiro could not heal</span></li>
+      <li><a href="#credits">Credits</a> <span>what the Kiro runs cost, and how Kiro was used</span></li>
+      <li><a id="judge-repo" href="#">Repo</a> <span>MIT licence, <code>.kiro/</code> at the root</span></li>
+    </ol>
+    <p class="small" style="margin-top:8px">Optional: <a href="#lab">re-run a routine in your browser</a>.</p>
+  </nav>
+  <p class="lead" style="margin-top:22px">GALVANI has Kiro translate routines from SLATEC FNLIB, a 1980s library of special functions, into Python. Each port is then tested on thousands of inputs against the compiled Fortran original and against a 50-digit referee (mpmath). Where the original itself is wrong, an automated loop sends Kiro the evidence and asks it to do better.</p>
   <div class="stats" id="stats"></div>
 </header>
 
 <section>
   <h2>Flaw ledger</h2>
-  <p class="lead">Each row is an original that fails one range of inputs, and a Kiro port that passes the same range on 10,000 held-out inputs it never saw.</p>
+  <p class="lead" id="ledger-lead">Each row is an original that fails one range of inputs, and a Kiro port that passes the same range on 10,000 held-out inputs it never saw.</p>
   <div class="ledger" id="ledger"><noscript><p class="small">This page needs JavaScript to draw the ledger. The raw data is in <code>data/ledger.json</code>.</p></noscript></div>
 </section>
 
@@ -146,31 +199,40 @@ footer p{margin:4px 0}
 </section>
 
 <section>
-  <h2>Re-run it yourself</h2>
+  <h2 id="lab">Re-run it yourself</h2>
   <p class="lead">Pick a routine and an input. Your browser loads Python (Pyodide, about 10 MB, once) and runs three things on that input: Kiro's faithful port (which matched the compiled original in its trial), Kiro's healed port, and the 50-digit referee. Nothing is sent anywhere.</p>
   <div class="lab">
     <div class="row">
-      <select id="lab-fn" aria-label="routine"></select>
-      <input id="lab-x" aria-label="input x" value="3.141592653706479" inputmode="decimal">
+      <label class="vis" for="lab-fn">Routine</label>
+      <select id="lab-fn"></select>
+      <label class="vis" for="lab-x">x</label>
+      <input id="lab-x" value="" inputmode="decimal">
       <button id="lab-run">Run in my browser</button>
     </div>
+    <div class="chips" id="lab-chips"></div>
     <div id="lab-status" role="status"></div>
     <div class="scroll"><table class="t" id="lab-out" hidden></table></div>
     <p class="small" style="margin-top:10px">If Python can't load (offline, or a blocked CDN), the precomputed tables above show the same three columns for fixed inputs, computed when this page was built.</p>
   </div>
 </section>
 
-<section>
+<section id="cold">
   <h2>Cold test: two routines Kiro could not heal</h2>
   <p class="lead">DGAMR and DLNGAM call DGAMMA, so an agent that can read the healed DGAMMA port can just copy it. That is what happened on the first DLNGAM run, so I added a cold mode: while Kiro works, the guard lets it read and write only its own port. Each routine got one declared run per model, with no reruns. Neither model healed either routine, and cold mode held in all four runs.</p>
   <div class="scroll"><table class="t" id="cold-t"></table></div>
   <p class="small" id="cold-more"></p>
 </section>
 
-<section>
+<section id="census-sec">
   <h2>Census of the originals</h2>
   <p class="lead" id="census"></p>
   <div class="scroll"><table class="t" id="census-t"></table></div>
+</section>
+
+<section id="credits">
+  <h2>Credits and how Kiro was used</h2>
+  <p class="lead" id="credits-p"></p>
+  <p class="lead" style="margin-top:8px">Every port and repair here was a headless Kiro CLI run of the custom agent <code>resurrector</code>. The repo's <code>.kiro/</code> folder holds that agent, a hook that runs the trial on save, a spec for the cold-heal work and five steering files. Much of the harness, this site and the tests were written with other AI coding agents under my direction. Kiro did the ports and the repairs, which are what the trials judge.</p>
 </section>
 
 <footer>
@@ -212,6 +274,18 @@ $("#stats").innerHTML = [
   [healed, "HEALED by Kiro ports"],
   [byLoop, "of them by the one-command loop"],
 ].map(([v, k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+
+// headline result, all from the data
+{
+  const dg = L.routines.find(r => r.name === "dgamma") || L.routines[0];
+  const h = dg.runs.port_heldout, d = worstDomain(h), o = h.original_on_same_inputs[d];
+  const names = L.routines.map(r => r.name.toUpperCase());
+  const cold = L.cold_tests ? L.cold_tests.rows : [];
+  const coldNames = [...new Set(cold.map(c => c.routine.toUpperCase()))];
+  const unhealed = cold.filter(c => c.verdict !== "HEALED" && c.verdict !== "RESURRECTED").length;
+  $("#headline").innerHTML = `<b class="k">HEADLINE RESULT</b>${L.census.routines} original SLATEC routines were tested. ${L.census.failing.length} of them fail a range of inputs. Kiro healed ${healed} (${names.join(", ")}). On a held-out run of ${h.n.toLocaleString("en-US")} inputs, ${dg.name.toUpperCase()}'s original passes ${pct(o.pass_rate)} of its <i>${esc(d)}</i> range and Kiro's port passes ${pct(h.domains[d].pass_rate)}. The cold test is the other half: ${coldNames.join(" and ")} stayed unhealed in ${unhealed} of ${cold.length} runs.`;
+  $("#judge-repo").href = L.repo;
+}
 
 // ledger + cases
 $("#ledger").innerHTML = L.routines.map(r => {
@@ -315,11 +389,15 @@ if (L.census) {
 // cold test
 if (L.cold_tests) {
   const C = L.cold_tests;
+  $("#cold-t").classList.add("cards");
   $("#cold-t").innerHTML = `<thead><tr><th>routine</th><th>model</th><th>verdict</th><th>repair rounds</th><th>Kiro credits</th><th style="text-align:left">final trial</th><th>run files</th></tr></thead><tbody>` +
-    C.rows.map(c => `<tr><td>${c.routine.toUpperCase()}</td><td>${esc(c.model)}</td><td>${badge(c.verdict)}</td><td>${c.repair_rounds}</td><td>${Number(c.credits).toFixed(2)}</td><td style="text-align:left">${esc(c.detail)}</td><td>${c.files.map((f, i) => `<a href="${f.url}">${i + 1}</a>`).join(" ")}</td></tr>`).join("") + `</tbody>`;
+    C.rows.map(c => `<tr><td data-k="routine">${c.routine.toUpperCase()}</td><td data-k="model">${esc(c.model)}</td><td data-k="verdict">${badge(c.verdict)}</td><td data-k="repair rounds">${c.repair_rounds}</td><td data-k="Kiro credits">${Number(c.credits).toFixed(2)}</td><td class="wrap" style="text-align:left" data-k="final trial">${esc(c.detail)}</td><td data-k="run files">${c.files.map((f, i) => `<a href="${f.url}">${i + 1}</a>`).join(" ")}</td></tr>`).join("") + `</tbody>`;
   $("#cold-more").innerHTML = `Where the two models went wrong (Haiku copied the Fortran's digit-group spaces into Python; Sonnet wrote valid Python but mistyped a few coefficients) is in <a href="${C.writeup_url}">${esc(C.writeup)}</a>.`;
 }
 
+if (L.credits) {
+  $("#credits-p").innerHTML = `The credit log, <a href="${L.credits.url}">${esc(L.credits.file)}</a>, has ${L.credits.entries} entries that add up to ${L.credits.total.toFixed(2)} Kiro credits. Some loop runs are recorded only in their own ledgers in <code>runs/ledger/</code>, so the README gives the full tally.`;
+}
 $("#built").textContent = L.built_from.slice(0, 7);
 $("#built").href = L.built_from_url;
 $("#repo").href = L.repo;
@@ -327,10 +405,17 @@ $("#repo").href = L.repo;
 // re-run in the browser (Pyodide, loaded on first click)
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 $("#lab-fn").innerHTML = L.routines.map(r => `<option value="${r.name}">${r.name.toUpperCase()}</option>`).join("");
-$("#lab-fn").addEventListener("change", e => {
-  const r = L.routines.find(q => q.name === e.target.value);
+function labChips() {
+  const r = L.routines.find(q => q.name === $("#lab-fn").value);
   $("#lab-x").value = r.samples[0].x;
+  $("#lab-chips").innerHTML = `<span>Try:</span>` + r.samples.map(s => `<button type="button" data-x="${s.x}">${s.x}</button>`).join("");
+}
+$("#lab-chips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-x]");
+  if (b) $("#lab-x").value = b.dataset.x;
 });
+$("#lab-fn").addEventListener("change", labChips);
+labChips();
 let py = null;
 function loadScript(src, ms) {
   return new Promise((ok, fail) => {
@@ -393,17 +478,29 @@ $("#lab-run").addEventListener("click", async () => {
   const r = L.routines.find(q => q.name === name);
   if (!Number.isFinite(x)) { status("Please enter a number."); return; }
   btn.disabled = true;
+  out.hidden = true;
+  let p;
   try {
-    const p = await getPy(status);
+    p = await getPy(status);
+  } catch (e) {
+    status("Python could not run here (" + e.message + "). The precomputed tables above show the same comparison.");
+    btn.disabled = false;
+    return;
+  }
+  try {
     status("Running…");
-    const res = p.globals.get("trial")(name, r.mp_fn, x).toJs({dict_converter: Object.fromEntries});
+    let res;
+    try {
+      res = p.globals.get("trial")(name, r.mp_fn, x).toJs({dict_converter: Object.fromEntries});
+    } catch (e) {
+      status(/pole|ValueError|domain/i.test(e.message) ? `${name.toUpperCase()} has no finite value at x = ${x} (a pole), so there is nothing to compare. Try another input.` : "That input made the referee fail: " + String(e.message).split("\n").filter(Boolean).pop());
+      return;
+    }
     const cell = (v, u) => `<td class="${u <= res.allowed ? "good" : "bad"}">${typeof v === "number" ? v.toPrecision(17) : esc(v)}</td><td class="${u <= res.allowed ? "good" : "bad"}">${ulp(u)}</td>`;
     out.innerHTML = `<thead><tr><th>x</th><th>referee</th><th>faithful</th><th>ULP</th><th>healed</th><th>ULP</th><th>allowed</th></tr></thead>
       <tbody><tr><td>${res.x}</td><td>${res.ref.toPrecision(17)}</td>${cell(res.faithful, res.faithful_ulp)}${cell(res.healed, res.healed_ulp)}<td>${ulp(res.allowed)}</td></tr></tbody>`;
     out.hidden = false;
     status("Done. Green means within the allowed error.");
-  } catch (e) {
-    status("Python could not run here (" + e.message + "). The precomputed tables above show the same comparison.");
   } finally {
     btn.disabled = false;
   }
