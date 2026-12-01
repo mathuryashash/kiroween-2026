@@ -1,0 +1,26 @@
+{
+ "agent": "reporter",
+ "kind": "probe",
+ "routine": null,
+ "model": "claude-haiku-4.5",
+ "run_id": "20261201T184630Z",
+ "rc": 0,
+ "throttled": false,
+ "credits": 0.1309,
+ "session_log": "runs/kiro_sessions/reporter_probe_20261201T184630Z.jsonl.gz",
+ "tool_calls": [
+  {
+   "tool": "Tool Load",
+   "status": "completed",
+   "input": "{'tool_ids': ['galvani::list_routines']}"
+  },
+  {
+   "tool": "@galvani/list_routines",
+   "status": "completed",
+   "input": "None"
+  }
+ ],
+ "guard_denials": [],
+ "stderr_tail": "",
+ "final_text": "Now I'll call the list_routines tool:```json\n{\n \"routines\": [\n  {\n   \"routine\": \"dcot\",\n   \"ledgers\": [\n    \"dcot_20261117T191654Z\",\n    \"dcot_20261117T192720Z\",\n    \"dcot_20261117T193234Z\",\n    \"dcot_20261117T193644Z\"\n   ],\n   \"latest_files\": {\n    \"port\": \"port_20261117T193736Z.json\"\n   },\n   \"ledger_results\": [\n    {\n     \"run_id\": \"20261117T191654Z\",\n     \"model\": \"claude-haiku-4.5\",\n     \"result\": null,\n     \"stop_reason\": \"max_rounds\",\n     \"credits\": 1.1535\n    },\n    {\n     \"run_id\": \"20261117T192720Z\",\n     \"model\": \"claude-haiku-4.5\",\n     \"result\": null,\n     \"stop_reason\": \"no_diff_twice\",\n     \"credits\": 0.5741\n    },\n    {\n     \"run_id\": \"20261117T193234Z\",\n     \"model\": \"claude-haiku-4.5\",\n     \"result\": null,\n     \"stop_reason\": \"files outside routines/ changed: site/tools/build.py\",\n     \"credits\": 0.3761\n    },\n    {\n     \"run_id\": \"20261117T193644Z\",\n     \"model\": \"claude-haiku-4.5\",\n     \"result\": \"HEALED\",\n     \"stop_reason\": \"healed_confirmed\",\n     \"credits\": 0.2545\n    }\n   ]\n  },\n  {\n   \"routine\": \"dgamma\",\n   \"ledgers\": [],\n   \"latest_files\": {\n    \"original\": \"original_20261115T114913Z.json\",\n    \"fixed-original\": \"fixed_original_20261115T114920Z.json\",\n    \"scipy\": \"scipy_20261115T114924Z.json\",\n    \"port\": \"port_20261117T191545Z.json\"\n   },\n   \"ledger_results\": []\n  },\n  {\n   \"routine\": \"dgamr\",\n   \"ledgers\": [\n    \"dgamr_20261124T040229Z\",\n    \"dgamr_20261124T040846Z\",\n    \"dgamr_20261124T045708Z\"\n   ],\n   \"latest_files\": {\n    \"port\": \"port_20261124T050219Z.json\"\n   },\n   \"ledger_results\": [\n    {\n     \"run_id\": \"20261124T040229Z\",\n     \"model\": \"claude-haiku-4.5\",\n     \"result\": null,\n     \"stop_reason\": \"credit_cap (0.94 spent + ~0.62 > 1.5)\",\n     \"credits\": 0.9355\n    },\n    {\n     \"run_id\": \"20261124T040846Z\",\n     \"model\": \"claude-haiku-4.5\",\n     \"result\": null,\n     \"stop_reason\": \"two_failed_rounds_in_a_row\",\n     \"credits\": 0.3289\n    },\n    {\n     \"run_id\": \"20261124T045708Z\",\n     \"model\": \"claude-sonnet-4.5\",\n     \"result\""
+}

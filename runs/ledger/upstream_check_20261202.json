@@ -1,0 +1,28 @@
+[
+ {
+  "note": ".kiro/specs/cold-heal-remaining-flaws/upstream/dpsi.md",
+  "missing_paths": [],
+  "unmatched_numbers": [],
+  "bad_lines": [],
+  "unknown_commits": [],
+  "ok": true
+ },
+ {
+  "note": ".kiro/specs/cold-heal-remaining-flaws/upstream/dgamma.md",
+  "missing_paths": [],
+  "unmatched_numbers": [],
+  "bad_lines": [],
+  "unknown_commits": [],
+  "ok": true
+ },
+ {
+  "note": ".kiro/specs/cold-heal-remaining-flaws/upstream/dcot.md",
+  "missing_paths": [],
+  "unmatched_numbers": [
+   "144"
+  ],
+  "bad_lines": [],
+  "unknown_commits": [],
+  "ok": false
+ }
+]
